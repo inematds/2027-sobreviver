@@ -11,3 +11,4 @@
 - Guia, READMEs, playbook, fichas e imagens refeitos; saiu o conferidor de orçamento.
 - Portal: NeiMaldaner/portal `24e4614f`. Telegram: resposta nos mesmos dois tópicos.
 - Vídeos `sobreviver2027-*` (versão "Gestor de IA"): pausados no x3 (entregas 7596, 7606, 7607 e 7612); usam o kit que saiu. Esperam decisão do Nei.
+- Decisão do Nei (26/12/2026): "faca novos videos e deixa os antigos". Os antigos seguem pausados; os novos são `validar2027-*` (lives1 e lives11, 16:9 e Short), na fila `validar2027` do continua.
