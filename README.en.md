@@ -1,12 +1,12 @@
-# Gestor de IA 2027
+# Surviving 2027
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Gestor de IA 2027](guia/assets/banner-en.jpg)](https://inematds.github.io/2027-sobreviver/guia/en/)
+[![Surviving 2027](guia/assets/banner-en.jpg)](https://inematds.github.io/2027-sobreviver/guia/en/)
 
 ## What it is
 
-A free kit for people who already use AI at work and want to stop just asking and accepting. You write down what "done" means for a recurring task, check the deliverable before sending it, log each failure, and compare another AI against the same criteria. It comes with an example of a quote that sounds good and has the wrong total. It requires Python 3; the three decisions also work on paper.
+Using AI every day doesn't guarantee your job in 2027. AI already delivers the knowledge; what's missing is knowing whether it's true and whether it did what you asked. This free guide tells the story of that shift in three stages (yesterday, knowing; today, validating; tomorrow, delegating), provides two worksheets for checking AI and getting to know each one, and shows where to start building your own systems. You don't need to know how to code to get started. No one can promise you a job, and this project doesn't.
 
 ## User guide
 
@@ -14,66 +14,69 @@ A free kit for people who already use AI at work and want to stop just asking an
 
 ## Ask your AI
 
-> Read the repository https://github.com/inematds/2027-sobreviver (README and PLAYBOOK.md) and explain to me in plain language what the kit does and what it does not do. Do not install or change anything before I say yes. Once I say yes: download it into a folder of mine, run the tests and both examples, and then help me fill out the sheet for one of my tasks, without making up any rules.
+> Read the repository https://github.com/inematds/2027-sobreviver (the README and the kit folder) and explain to me in plain language what the two worksheets are for. Then interview me, one question at a time, and fill in the validation worksheet with one of my tasks. Don't make up any rule I didn't state.
 
 ## How much it costs
 
-The guide and the kit are free. Mapping, checking, logging, and comparing run on your computer, with no AI and no usage fees. AI is only used when you ask an AI to write or explain something, on the plan you already have (check the price on the official website).
+The guide and the worksheets are free, with no usage fees. The kit runs on the AI you already have, free plan included, and counts toward that plan's limits. Some projects on the path require an AI subscription or a service account; each page says what you need (check the price on the official website).
 
 ## What's in the kit
 
-This kit is meant to take you from being someone who accepts the answer to being someone who decides whether it can go out. For that, you get:
+This kit helps you check what AI says and does, and know how much you can leave to each one. You get:
 
-**What the program does**
-- **Task map** (`gestor.py mapa`): sorts by hours and says how much checking each task needs.
-- **Checker** (`gestor.py conferir`): passes or fails the deliverable based on your criteria.
-- **Failure log** (`gestor.py falha`): saves the error and the fix, with the date.
-- **AI comparison** (`gestor.py troca`): measures several answers against the same yardstick.
+- **[Validation worksheet](kit/en/ficha-de-validacao.md)**: is it true? did it do what I asked? One per task.
+- **[AI team worksheet](kit/en/ficha-da-equipe-de-ia.md)**: where each AI gets it right, where it gets it wrong, and which step it's on.
+- **[Filled-in example](kit/en/exemplo-preenchido.md)**: a worked case, with both worksheets.
+- **The project path**: the list below.
+- **[PLAYBOOK.md](PLAYBOOK.md)** (in Portuguese): the step-by-step for making this part of your routine.
 
-**What comes with it**
-- **[Process sheet](kit/ficha-de-processo.md)**: one page per task, with the request for the AI.
-- **[Quote example](kit/exemplo/)**: tasks, criteria, one correct answer and one that is convincing but wrong.
-- **Tests** (`tests/`) and **[PLAYBOOK.md](PLAYBOOK.md)**.
+## The project path
+
+| Order | Project | What you build |
+|---|---|---|
+| 1 | [OSWork](https://inematds.github.io/oswork/) | AI as a work system |
+| 2, one of the two | [Jarvis Start](https://inematds.github.io/jarvis-start/guia/) | an assistant that talks to you, no coding required |
+| 2, one of the two | [Jarvis v5 INTELECTO](https://inematds.github.io/jarvis-v5-intelecto/guia/) | an assistant that takes tasks and shows everything on a dashboard (Linux and subscription) |
+| 3 | [Do chat ao agente](https://inematds.github.io/do-chat-ao-agente-v72/) | the view of the whole path, in 6 lessons |
+| 4 | [Filas](https://inematds.github.io/do-chat-ao-agente-filas-v72/) with [inemaccbot](https://inematds.github.io/inemaccbot/guia/) | several tasks waiting in line, with your approval |
+
+After that, the AL ladder tells how much AI does on its own: [Visão AL6](https://inematds.github.io/visao-al6/guia/) and [Controle AL6](https://inematds.github.io/controle-al6/guia/).
 
 ## Based on
 
-- [Jack Clark's interview with Sky News](https://www.youtube.com/watch?v=4JYEDaWYfY0) (December 15, 2026): 2027 "will feel like ten times" 2026, and recursive self-improvement is more likely in 2027. This is his prediction.
-- [Stanford Digital Economy Lab](https://digitaleconomy.stanford.edu/news/canariesaug26/) (August 12, 2026): a gap of about 19% in employment among 22- to 25-year-olds in the most exposed occupations, compared with the least exposed. No comparable gap among experienced workers. Descriptive, not causal.
-- [SHL](https://www.shl.com/about/news-and-events/press-releases/workers-replaced-by-ai-would-demand-higher-pay-and-greater-job-security-to-return-shl-research-finds/) (October 29, 2026): what workers who were replaced and then asked to return would want.
+- [Jack Clark's interview with Sky News](https://www.youtube.com/watch?v=4JYEDaWYfY0) (December 15, 2026): 2027 "is going to feel ten times" 2026, and recursive self-improvement is more likely in 2027. This is his prediction.
+- [Stanford Digital Economy Lab](https://digitaleconomy.stanford.edu/news/canariesaug26/) (August 12, 2026): a gap of about 19% in employment for 22- to 25-year-olds in the most exposed occupations, compared with the least exposed ones. There is no similar gap among experienced professionals. Descriptive, not causal.
+- [SHL](https://www.shl.com/about/news-and-events/press-releases/workers-replaced-by-ai-would-demand-higher-pay-and-greater-job-security-to-return-shl-research-finds/) (October 29, 2026): what workers who were replaced and then called back would want.
 
-Neighboring project: [Prompt, Pasta, Terminal](https://github.com/inematds/2027-10x) teaches how to ask and organize; this one teaches how to decide whether the result can go out.
+Neighboring projects: [Teste dos 30 dias](https://github.com/inematds/2027-transformacao) digs into the question "what would break without you?"; [Prompt, Pasta, Terminal](https://github.com/inematds/2027-10x) teaches how to ask and organize.
 
 ---
 
 ## Technical installation
 
-Python 3, standard library only. No network and no API key.
+There's nothing to install: these are text files. To get your own copy (requires Git):
 
 ```bash
 git clone https://github.com/inematds/2027-sobreviver
-cd 2027-sobreviver
-python3 -m unittest discover -s tests
-python3 kit/gestor.py mapa kit/exemplo/processos.csv
-python3 kit/gestor.py conferir kit/exemplo/criterios-orcamento.json kit/exemplo/resposta-convincente-errada.txt
+ls 2027-sobreviver/kit
 ```
 
-Criteria (JSON): `precisa_ter`, `nao_pode_ter`, `maximo_de_palavras`, `conferir_soma`. An unknown key or a file with no criteria is an error. The sum check reads lines like `- item ... R$ 10,00` and the line `Total: R$ 10,00`.
+You should see three files (`exemplo-preenchido.md`, `ficha-da-equipe-de-ia.md`, and `ficha-de-validacao.md`, in Portuguese) and the `en` and `es` folders with the translated sheets.
 
-Exit code: `0` passed, `1` failed, `2` file or criteria error.
+The first version included a budget checker in Python. It was removed because it could approve a wrong calculation when the discount appeared under a different name.
 
 ## The process, from start to finish
 
-| # | Step | Command | Who |
+| # | Step | With what | Who |
 |---|---|---|---|
-| 1 | List the recurring tasks | copy `kit/exemplo/processos.csv` | 🧠 you |
-| 2 | See what to delegate | `python3 kit/gestor.py mapa minhas.csv` | ⚙️ script |
-| 3 | Fill out the sheet for one task | `kit/ficha-de-processo.md` | 🧠 you |
-| 4 | Write the criteria | copy `criterios-orcamento.json` | 🧠 you |
-| 5 | Ask your AI for the deliverable | paste the sheet and data | 🤖 AI |
-| 6 | Check | `python3 kit/gestor.py conferir criterios.json resposta.txt` | ⚙️ script |
-| 7 | Read what the program doesn't see and decide | | 🧠 you |
-| 8 | Log the failure | `python3 kit/gestor.py falha "o que" --correcao "como"` | 🧠 you |
-| 9 | Compare another AI | `python3 kit/gestor.py troca criterios.json a.txt b.txt` | ⚙️ script |
+| 1 | Find the mistake only you prevent and choose the task | the guide's prompt | 🧠 you |
+| 2 | Write down what you think before asking | validation worksheet | 🧠 you |
+| 3 | Ask for the draft with source and excerpt | your chat | 🤖 AI |
+| 4 | Open the source: is it true? | worksheet, part 1 | 🧠 you |
+| 5 | Open the result: did it do what I asked? | worksheet, part 2 | 🧠 you |
+| 6 | Decide and answer for it | worksheet, part 3 | 🧠 you |
+| 7 | Note the mistake and adjust the step | AI team worksheet | 🧠 you |
+| 8 | Build the next project on the path | table above | 🧠 you and 🤖 AI |
 
 ## License
 
