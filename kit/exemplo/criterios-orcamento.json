@@ -1,0 +1,6 @@
+{
+  "precisa_ter": ["validade", "prazo de entrega"],
+  "nao_pode_ter": ["garantimos resultado"],
+  "maximo_de_palavras": 120,
+  "conferir_soma": true
+}

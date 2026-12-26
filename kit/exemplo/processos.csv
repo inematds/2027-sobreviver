@@ -1,0 +1,6 @@
+processo,vezes_por_semana,minutos,regra_clara,da_para_conferir,custo_do_erro
+responder orçamento,15,20,s,s,medio
+legenda de post,10,10,s,s,baixo
+conciliar pagamentos,5,30,s,s,alto
+decidir desconto para cliente antigo,4,15,n,n,alto
+negociar com fornecedor,2,45,s,n,alto

@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestor de IA 2027 — deja de aceptar la respuesta sin más</title>
+<meta name="description" content="¿Usas IA todos los días y aceptas lo que te devuelve? Aprende a decir qué es estar listo, revisar la entrega y cambiar de IA cuando haga falta. Kit gratis en Python.">
+<meta property="og:title" content="En 2027, solo usar IA es poco. Empieza a revisar.">
+<meta property="og:description" content="Di qué es estar listo, revisa la entrega y no dependas de una sola IA. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/2027-sobreviver/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/2027-sobreviver/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/2027-sobreviver/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/2027-sobreviver/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}
+/* só as cenas deste guia */
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar al contenido</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧭 Gestor de IA</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#quem">Por dónde empezar</a><a href="#passos">Cómo hacerlo</a><a href="#jeitos">3 decisiones</a><a href="#custos">Cuánto cuesta</a><a href="#comecar">Consigue el kit</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Gestor de IA</span> <span class="esp">De solo pedir a revisar</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">La IA responde bonito.</span> <span class="l">El total está mal.</span> <span class="l">¿Quién lo nota? ¿Tú?</span></span>
+</h1>
+<p class="lead">Si tu trabajo con IA es pedir, copiar y enviar, esa parte es fácil de automatizar. Este kit te enseña la parte que te queda: decir qué significa "listo", revisar la entrega antes de que salga y no depender de una sola IA.</p>
+</div>
+<figure class="f2"><img alt="Banner Gestor de IA: de solo pedir a revisar" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#passos">Ver los 4 pasos</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. El kit funciona en tu computadora, sin cobro por uso.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Incluye un ejemplo de presupuesto que suena bien y tiene la suma mal.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>7 pruebas automáticas aprobadas.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Revisión de un documento antes de enviarlo" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Para qué sirve este kit</p>
+<p class="frase"><strong>Quieres seguir siendo necesario cuando la IA hace el borrador en segundos.</strong> Este kit gratuito te da tres cosas:</p>
+<ul class="tres-j">
+<li>una ficha y un mapa para decidir qué le entregas a la IA y qué te queda a ti;</li>
+<li>un verificador que rechaza la entrega que no cumple lo que definiste;</li>
+<li>un diario de fallas y una comparación entre IA con los mismos criterios.</li>
+</ul>
+<h2 style="margin-top:44px">Por qué ahora</h2>
+<p class="sub">Jack Clark, cofundador de Anthropic (la empresa de Claude), dijo a <a href="https://www.youtube.com/watch?v=4JYEDaWYfY0" target="_blank" rel="noopener">Sky News el 15 de diciembre de 2026</a> que 2027 se va a sentir como diez veces este año. Es su predicción, no un hecho medido; el resumen que inspiró este kit menciona la ciencia y la robótica como los próximos terrenos, después de la programación. Ya medido: en Estados Unidos, el empleo de personas de 22 a 25 años en las ocupaciones más expuestas a la IA está cerca de 19% por debajo de donde estaría si hubiera seguido el ritmo de las menos expuestas (<a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Stanford, 12 de agosto de 2026</a>). No significa que hayan despedido al 19%, y el estudio no prueba que la IA sea la única causa. Entre profesionales con experiencia, el mismo estudio no ve un rezago parecido.</p>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Situación</th><th>Solo usa la IA</th><th>Dirige la IA</th></tr></thead><tbody>
+<tr><th>Qué guarda</th><td data-c="Solo usa la IA">colecciona instrucciones ya hechas</td><td data-c="Dirige la IA">arma un proceso</td></tr>
+<tr><th>Nuevo lanzamiento</th><td data-c="Solo usa la IA">depende de él</td><td data-c="Dirige la IA">cambia de IA cuando lo necesita</td></tr>
+<tr><th>Pensar</th><td data-c="Solo usa la IA">delega</td><td data-c="Dirige la IA">define el objetivo y el criterio</td></tr>
+<tr><th>Respuesta</th><td data-c="Solo usa la IA">la acepta</td><td data-c="Dirige la IA">la revisa</td></tr>
+<tr><th>Tareas</th><td data-c="Solo usa la IA">automatiza una por una</td><td data-c="Dirige la IA">organiza toda la secuencia</td></tr>
+<tr><th>Herramientas</th><td data-c="Solo usa la IA">las consume</td><td data-c="Dirige la IA">crea soluciones</td></tr>
+<tr><th>Plataforma</th><td data-c="Solo usa la IA">depende de ella</td><td data-c="Dirige la IA">guarda lo que sabe en archivos propios</td></tr>
+</tbody></table></div>
+<p class="analogia"><b>Como en el día a día:</b> en una cocina, una persona recibe el plato y lo lleva a la mesa. Otra lo prueba antes de que salga. El cliente vuelve gracias a la segunda.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Por dónde empezar</p>
+<h2>Elige la frase que te describe</h2>
+<p class="sub">Son 3 decisiones. Puedes empezar por cualquiera; juntas, se convierten en tu método.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Mujer sonriendo frente a la laptop" height="507" loading="lazy" src="../assets/quem-1.jpg" width="760"><span class="mp-n">1 · Decir qué es estar listo</span><b>“La IA nunca entrega lo que yo quería.”</b><span class="mp-d">Haces presupuestos y respuestas y rehaces todo a mano.</span></a>
+<a class="mp" href="#parte-2"><img alt="Hombre con lentes en la oficina" height="507" loading="lazy" src="../assets/quem-2.jpg" width="760"><span class="mp-n">2 · Revisar</span><b>“Lo envié sin mirar y tenía un error.”</b><span class="mp-d">Trabajas con números, plazos y condiciones.</span></a>
+<a class="mp" href="#parte-3"><img alt="Hombre joven sentado cerca de la computadora" height="507" loading="lazy" src="../assets/quem-3.jpg" width="760"><span class="mp-n">3 · No depender</span><b>“Si esta herramienta cambia, me quedo trabado.”</b><span class="mp-d">Todo lo que sabes hacer está dentro de una conversación.</span></a>
+</div>
+</div></section>
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Los pasos de quien gestiona la IA" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo hacerlo</p>
+<h2>De usuario a gestor en 4 pasos</h2>
+<p class="sub">Empieza con una sola tarea que se repita cada semana.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Haz un mapa de lo que se repite</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Haz una lista de las tareas, cuántas veces por semana las haces, cuánto tarda cada una y cuánto cuesta un error.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Las ordena por horas y dice cuáles puede hacer la IA y cuánto tienes que revisar.</p></div>
+<p class="porque"><span>Por qué</span> Sin la lista, automatizas lo que es fácil, no lo que pesa.</p>
+<a class="ir" href="#parte-1">Hacerlo ahora, en la parte 1</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>Escribe qué significa terminado</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Di qué tiene que aparecer, qué no puede aparecer nunca y qué tiene que coincidir.</p></div>
+<p class="porque"><span>Por qué</span> Lo que está escrito se puede revisar. “¿Quedó bien?” no se puede.</p>
+<a class="ir" href="#parte-1">Hacerlo ahora, en la parte 1</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>Revisa antes de enviar</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Aprueba o rechaza la entrega y señala lo que faltó.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Miras lo que el programa no ve: el tono, el contexto, la excepción de ese cliente.</p></div>
+<p class="porque"><span>Por qué</span> La IA escribe con la misma seguridad cuando acierta y cuando se equivoca.</p>
+<a class="ir" href="#parte-2">Hacerlo ahora, en la parte 2</a></article>
+<article class="passo">
+<header><span class="n">4</span><h3>Anota el error y compara</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Cada falla se convierte en una línea del diario, con su corrección. Anota también las objeciones y excepciones que cuenta el cliente y que ninguna IA conoce. Cuando la tarea esté estable, pide lo mismo a otra IA.</p></div>
+<p class="porque"><span>Por qué</span> El diario y los criterios son tuyos y van contigo a cualquier herramienta.</p>
+<a class="ir" href="#parte-3">Hacerlo ahora, en la parte 3</a></article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 decisiones</p>
+<h2>¿Qué sigue siendo tuyo cuando la IA hace el resto?</h2>
+<p class="sub">Como en una obra: alguien diseña, alguien inspecciona y alguien guarda el plano.</p>
+<nav class="trilha" aria-label="Las 3 decisiones"><a href="#parte-1">1. Decir qué es terminado</a><a href="#parte-2">2. Revisar</a><a href="#parte-3">3. No depender</a></nav>
+
+
+
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">¿Cómo digo lo que quiero sin opinar después?</h3>
+<p class="resposta">Antes de pedir, escribe <b>lo que se puede comprobar sin gustos personales</b>: qué tiene que aparecer, qué no puede, el tamaño y las cuentas. El resto lo revisas por tu cuenta.</p>
+</div><figure><img alt="Ficha en blanco que se llena con los criterios de la tarea" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Cambia la instrucción y mira qué se puede comprobar</h4>
+<div class="ops" data-grupo role="group" aria-label="Tipo de instrucción"><button type="button" data-ver="a">Instrucción vaga</button><button type="button" data-ver="b">Instrucción con “listo”</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="a"><h5>“Haz un presupuesto bien cuidado para Ana”</h5><p>No hay nada que comprobar. Si llega sin plazo o con la suma mal hecha, solo tu atención lo detecta.</p></div>
+<div class="cx" data-caso="b"><h5>“Con vigencia, plazo de entrega, hasta 120 palabras y total que cuadre”</h5><p>Son 4 puntos que un programa comprueba en un segundo. Ojo: en plazo y vigencia solo ve si las palabras aparecen, no si se completaron. “Vigencia: no informada” pasa, y eso lo detectas tú.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<h4 class="faca-t">Una ficha de una tarea tuya</h4></div>
+<ol class="faz">
+<li><div><h5>Le pides a la IA</h5><p>“Entrevístame, una pregunta a la vez, y llena la ficha de proceso del kit sobre mis presupuestos.”</p></div><div><h5>Aparece</h5><p>La ficha con quién pide, de dónde vienen los datos, qué significa listo, qué nunca se permite y quién responde.</p></div><div><h5>Si sale mal</h5><p>La IA inventó una regla tuya. Bórrala y escribe la verdadera.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>Bia quiere que la IA “responda a los clientes con simpatía”. ¿Qué se puede comprobar?</p>
+<div class="ops"><button type="button" data-q="La simpatía es cuestión de criterio: queda para tu revisión.">Si sonó simpática</button><button type="button" data-q="ok|Correcto. Si la respuesta dice el plazo es sí o no, sin opiniones.">Cada respuesta dice el plazo</button><button type="button" data-q="Depende de quién lee. No sirve como regla comprobable.">Si al cliente le gustará</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Para profundizar</h4>
+<details><summary>¿Sirve de algo pensar antes de pedir?</summary><p>Antes de abrir la IA, escribe en una o dos líneas, a mano si quieres, qué quieres defender o decidir. Así sigues entrenando tu razonamiento y notas cuando la respuesta llega floja.</p></details>
+<details><summary>¿Cómo decide el mapa quién hace qué?</summary><p>Sin una regla clara, la respuesta es “escribe primero la regla”. Si no se puede comprobar, te toca a ti. Si se puede, decide el costo del error: alto, apruebas uno por uno; medio, revisas una muestra; bajo, decide la comprobación automática. Es una regla simple para empezar, no una norma.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la lista del mercado. “Cosas ricas” no se puede comprobar; “2 litros de leche” sí.</p>
+<p class="guarde"><span>Recuerda esto</span> Si no sabes decir qué significa listo, la IA tampoco lo sabe.</p>
+</article>
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">Si la respuesta suena bien, ¿por qué revisarla?</h3>
+<p class="resposta">Porque <b>un texto convincente y un texto correcto son cosas distintas</b>. En el ejemplo del kit, el presupuesto es amable, tiene plazo y vigencia, y suma R$ 100 de menos.</p>
+</div><figure><img alt="Lupa sobre un presupuesto que señala un total equivocado" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Elige la entrega y mira el veredicto</h4>
+<div class="ops" data-grupo role="group" aria-label="Entrega revisada"><button type="button" data-ver="a">Respuesta seca</button><button type="button" data-ver="b">Respuesta cálida</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="a"><h5><code>APROBÓ</code></h5><p>R$ 850 + R$ 320 = R$ 1.170, con plazo y vigencia.</p></div>
+<div class="cx" data-caso="b"><h5><code>REPROBÓ: suma equivocada</code></h5><p>Los conceptos suman R$ 1.170 y el total dice R$ 1.070. La simpatía no cambia la cuenta.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<h4 class="faca-t">Una entrega rechazada antes de llegar al cliente</h4></div>
+<ol class="faz">
+<li><div><h5>Le pides a la IA</h5><p>“Ejecuta el verificador del kit en los dos ejemplos y explícame el resultado.”</p></div><div><h5>Aparece</h5><p><code>suma equivocada: los conceptos suman 1170.00, el total dice 1070.00</code></p></div><div><h5>Si algo sale mal</h5><p>Si aparece “no encontré conceptos”, cada concepto debe empezar con un guion y el total con “Total: R$”.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>El programa dijo APROBÓ. ¿Caio puede enviarlo sin leerlo?</p>
+<div class="ops"><button type="button" data-q="Un precio mal escrito en un concepto pasa, si la suma cuadra.">Sí, aprobó todo</button><button type="button" data-q="Preguntarle a la misma IA no es una revisión independiente.">Pide a la IA que confirme y lo envía</button><button type="button" data-q="ok|Correcto. Solo revisa lo que se escribió en los criterios.">Falta leer lo que el programa no ve</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Más a fondo</h4>
+<details><summary>¿La revisión no se va a automatizar también?</summary><p>En parte, sí. En INEMA usamos una escala de autonomía, con niveles llamados AL: en AL3 la IA hace y tú apruebas, en AL4 solo revisas, en AL5 la IA se encarga y te llama en las excepciones, y en AL6 (una interpretación nuestra, no un estándar) propone mejorar su propio trabajo sin poder cambiar las reglas. Tu papel sube a definir el objetivo, el límite y lo que nunca se puede hacer. Mira <a href="https://inematds.github.io/visao-al6/guia/" target="_blank" rel="noopener">Visión AL6</a> y <a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">Control AL6</a>.</p></details>
+<details><summary>¿Dónde queda el valor, según el video?</summary><p>El video sostiene que generar un texto, un sitio web o una campaña se vuelve barato y que el dinero va a quien detecta el error, recuerda las excepciones del negocio y firma la decisión. Es su opinión, no una medición.</p></details>
+<details><summary>¿Y qué están viendo las empresas?</summary><p>En una encuesta en línea de SHL a 2.036 empleados de Estados Unidos y el Reino Unido (junio y julio de 2026), el 19% de los estadounidenses y el 13% de los británicos dijeron que los habían reemplazado con IA y luego los habían llamado de vuelta. Cuando les preguntaron qué querrían para volver, el 51% mencionó un aumento considerable y el 42% garantías de empleo. Son relatos de los propios encuestados. <a href="https://www.shl.com/about/news-and-events/press-releases/workers-replaced-by-ai-would-demand-higher-pay-and-greater-job-security-to-return-shl-research-finds/" target="_blank" rel="noopener">Fuente: SHL, 29 de octubre de 2026</a>.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el cambio. El cajero puede ser muy amable; igual lo cuentas.</p>
+<p class="guarde"><span>Recuerda esto</span> Revisa la entrega, no la seguridad con la que fue escrita.</p>
+</article>
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">¿Y si mi IA cambia, sube de precio o deja de funcionar?</h3>
+<p class="resposta">Si tus criterios y fallas están <b>en tus propios archivos</b>, le pides la misma tarea a otra IA y comparas con la misma vara.</p>
+</div><figure><img alt="Dos pantallas lado a lado comparadas con la misma lista" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>¿Dónde está tu conocimiento?</h4>
+<div class="ops" data-grupo role="group" aria-label="Dónde queda el conocimiento"><button type="button" data-ver="a">Solo en el chat</button><button type="button" data-ver="b">En tus propios archivos</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="a"><h5>Cambiar es empezar de cero</h5><p>Las reglas y correcciones quedan atrapadas en una conversación de una empresa.</p></div>
+<div class="cx" data-caso="b"><h5>Cambiar es una prueba</h5><p>Le das a la otra IA la ficha, los criterios y el diario, y ves cuál aprueba.</p></div>
+</div>
+</div>
+<p class="sub">Un motivo para restringir los modelos más potentes es la seguridad, por ejemplo en biología y en intrusión en sistemas. La tabla de abajo es la interpretación del resumen que inspiró este kit, no un dato oficial. En la entrevista, Clark dijo que los modelos más potentes van primero a grupos restringidos, luego salen como servicio de pago y más tarde pueden llegar como modelos abiertos, que cualquier persona descarga y usa en su propia computadora.</p>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Nivel</th><th>Quién tiene acceso</th></tr></thead><tbody>
+<tr><th>1</th><td data-c="Quién tiene acceso">laboratorios, con modelos internos</td></tr>
+<tr><th>2</th><td data-c="Quién tiene acceso">gobiernos e instituciones elegidas</td></tr>
+<tr><th>3</th><td data-c="Quién tiene acceso">empresas, por un servicio de integración (API)</td></tr>
+<tr><th>4</th><td data-c="Quién tiene acceso">tú, en las aplicaciones comerciales</td></tr>
+<tr><th>5</th><td data-c="Quién tiene acceso">quienes usan modelos abiertos en su propia computadora</td></tr>
+</tbody></table></div>
+<div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
+<h4 class="faca-t">Una comparación justa entre dos IA</h4></div>
+<ol class="faz">
+<li><div><h5>Le pides a la IA</h5><p>“Guarda tu respuesta y la de la otra IA en dos archivos y compáralas con el kit según mis criterios.”</p></div><div><h5>Aparece</h5><p><code>1 de 2 aprobaron con los mismos criterios</code></p></div><div><h5>Si sale mal</h5><p>Las dos reprobaron: revisa la ficha. Puede que el criterio esté mal escrito.</p></div></li>
+</ol>
+<div class="quiz"><h4>Comprueba si quedó claro</h4>
+<p>Duda quiere probar otra IA. ¿Qué necesita llevar?</p>
+<div class="ops"><button type="button" data-q="La conversación no dice cuándo el trabajo está listo, y no pasa a la otra IA.">El historial del chat</button><button type="button" data-q="ok|Correcto. La misma ficha y los mismos criterios hacen que la comparación sea justa.">La ficha, los criterios y el diario</button><button type="button" data-q="La impresión cambia según el día; usa la misma vara.">El recuerdo de cuál parecía mejor</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Para profundizar</h4>
+<details><summary>¿Necesito usar IA en mi computadora?</summary><p>No para empezar. Tener los criterios y el diario fuera de la herramienta ya reduce la dependencia. Un modelo local requiere una máquina potente y es un paso aparte.</p></details>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la receta que guardas en tu cajón sirve para cualquier cocina.</p>
+<p class="guarde"><span>Recuerda esto</span> La herramienta es alquilada; el método es tuyo.</p>
+</article>
+
+<div class="lado"><h3>Las 3 decisiones lado a lado</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Decisión</th><th>Lo que haces</th><th>Lo que te da el kit</th></tr></thead><tbody>
+<tr><th>1 · Decir qué es estar listo</th><td data-c="Lo que haces">escribes reglas que se puedan comprobar</td><td data-c="Lo que te da el kit">ficha y mapa</td></tr>
+<tr><th>2 · Comprobar</th><td data-c="Lo que haces">lees lo que la máquina no ve</td><td data-c="Lo que te da el kit">verificador</td></tr>
+<tr><th>3 · No depender</th><td data-c="Lo que haces">guardas fallas y comparas</td><td data-c="Lo que te da el kit">diario y comparación</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Cuestiones importantes</p>
+<h2>Dos preguntas antes de asustarte</h2>
+<div class="questao">
+<h3 class="q-tit">¿Usar IA todos los días no me protege ya?</h3>
+<p class="sub">No hay garantía en ningún sentido. Usar IA ayuda. Pero si todo lo que haces es pasar la instrucción y la respuesta, esa parte del trabajo es fácil de quitar. El cambio puede verse como una vacante que no se abre, más que como un despido.</p>
+<div class="duas">
+<div class="bloco"><h3>Fácil de automatizar</h3><p>Copiar la instrucción, pegar los datos, entregar el texto tal como salió.</p></div>
+<div class="bloco"><h3>Más difícil</h3><p>Saber lo que el cliente no dijo, la excepción de tu negocio, lo que no puede salir y hacerte cargo de la decisión.</p></div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la calculadora no acabó con quien sabe qué cuenta hacer.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">¿Y eso de una IA que se mejora a sí misma en 2027?</h3>
+<p class="sub">En la misma entrevista, Clark dijo tener más confianza en que la automejora recursiva, una IA que ayuda a construir la siguiente, sea posible en 2027 que en 2028, y aclaró que ser posible no significa que se deba hacer. Es la opinión de alguien que trabaja en un laboratorio de IA, y un laboratorio tiene interés en el tema.</p>
+<div class="duas">
+<div class="bloco"><h3>Lo que no controlas</h3><p>La fecha, el precio y quién recibe los modelos más potentes.</p></div>
+<div class="bloco"><h3>Lo que sí controlas</h3><p>Tus criterios, tu diario de fallas y tu capacidad de revisar.</p></div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> nadie manda en la lluvia; pero sí puedes arreglar el techo.</p>
+</div>
+</div></section>
+
+
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Cuánto cuesta</p>
+<h2>Qué es gratis y qué consume IA</h2>
+<p class="sub">La guía y el kit son gratis. Mapear, revisar, anotar y comparar funcionan en tu computadora sin IA y sin cobro por uso. Solo consumes IA cuando le pides a una IA que escriba o explique, con el plan que ya tienes: consulta el precio en el sitio oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA por suscripción</h3><p>Opcional. Escribe los borradores, ayuda a completar la ficha y explica los resultados.</p></div>
+<div class="cu-c"><h3>⚙️ Programa en tu computadora</h3><p>El mapa, el revisor, el diario y la comparación. Sin internet.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué consume</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Completar la ficha y escribir borradores</td><td data-l="Quién lo hace">🧠 la IA que usas</td><td data-l="Qué consume">límite de tu plan</td><td data-l="Dónde se cambia el modelo">en la propia aplicación</td></tr>
+<tr><td data-l="Etapa">Mapear tareas</td><td data-l="Quién lo hace">⚙️ Python</td><td data-l="Qué consume">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Revisar y comparar entregas</td><td data-l="Quién lo hace">⚙️ Python</td><td data-l="Qué consume">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Decidir y hacerte cargo de la respuesta</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué consume">tu tiempo</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+</div></section>
+
+
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Lo que necesitas tener, y lo que el kit no promete</h2>
+<p class="sub"><strong>Con solo leer ya ganas.</strong> Las tres decisiones y la ficha sirven en papel, sin instalar nada.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una computadora con Python 3.</strong><span>Python es el lenguaje del kit. Probado en Linux el 26 de diciembre de 2026.</span></div></li>
+<li><div><strong>Una tarea que se repite.</strong><span>Presupuesto, respuesta a un cliente, informe.</span></div></li>
+<li><div><strong>Para hacerlo fácil, Claude Code o Codex.</strong><span>Son IAs que trabajan con archivos en tu computadora y te piden permiso.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Asegurar tu empleo.</strong><span>Ningún curso ni kit lo garantiza.</span></div></li>
+<li><div><strong>Encontrar todos los errores.</strong><span>Revisa fragmentos obligatorios y prohibidos, la extensión y la suma en reales.</span></div></li>
+<li><div><strong>Juzgar el tono o la verdad.</strong><span>Eso sigue siendo tarea tuya.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+
+
+<section id="kit"><div class="wrap">
+<p class="kicker">Qué incluye el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit sirve para que dejes de solo aceptar la respuesta y pases a decidir si puede salir. Para eso, recibes todo lo de la lista de abajo, gratis y en una sola carpeta.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué hace el programa</h3>
+<ul class="lista sim">
+<li><div><strong>Mapa de tareas</strong><span>ordena por horas y dice cuánta revisión pide cada una.</span></div></li>
+<li><div><strong>Verificador</strong><span>aprueba o rechaza la entrega según tus criterios.</span></div></li>
+<li><div><strong>Diario de fallas</strong><span>guarda el error y la corrección, con fecha.</span></div></li>
+<li><div><strong>Comparación entre IAs</strong><span>mide varias respuestas con la misma vara.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué más incluye</h3>
+<ul class="lista sim">
+<li><div><strong>Ficha de proceso</strong><span>una página por tarea, con la instrucción para la IA.</span></div></li>
+<li><div><strong>Ejemplo de presupuesto</strong><span>lista de tareas, criterios, una respuesta correcta y otra convincente pero equivocada.</span></div></li>
+<li><div><strong>Pruebas y playbook</strong><span>7 pruebas y el paso a paso para armarlo desde cero.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Consigue el kit</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta tuya.</p></li>
+<li><p>Pega la instrucción. La IA explica el kit antes de tocar nada.</p></li>
+<li><p>Di que sí y elige tu primera tarea.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/2027-sobreviver (README y PLAYBOOK.md) y explícame en lenguaje sencillo qué hace el kit y qué no hace. No instales ni cambies nada antes de que yo diga que sí. Cuando diga que sí: descárgalo en una carpeta mía, ejecuta las pruebas y muéstrame el resultado; ejecuta el verificador en los dos ejemplos y explica la diferencia. Después entrevístame, una pregunta a la vez, sobre una tarea mía que se repite, completa la ficha de proceso y arma el archivo de criterios. No inventes reglas que yo no haya dicho.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="fundo"><h4>¿Solo tienes un chat común? Puedes empezar hoy</h4>
+<p>Pega en tu chat: <em>“Entrevístame, una pregunta a la vez, sobre una tarea que repito cada semana y completa esta ficha: tarea; quién la pide y cuándo; de dónde vienen los datos; está lista cuando; nunca se puede; excepciones de mi negocio; quién aprueba y quién responde si sale mal. No inventes reglas que yo no haya dicho.”</em></p>
+<p>Después, en cada entrega, revisa tú mismo punto por punto y rehaz las cuentas con la calculadora. El programa del kit solo acelera esa revisión.</p>
+<details><summary>Quiero el programa: ¿cómo instalo Claude Code o Codex?</summary><p>Sigue la página oficial de instalación de <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code</a> o de <a href="https://github.com/openai/codex" target="_blank" rel="noopener">Codex</a> (en inglés). Los dos piden una cuenta, por lo general con plan de pago: revísalo en el sitio.</p></details>
+</div>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Sin instalar?</h3><p class="mut">Usa las tres decisiones de esta guía con papel y lápiz.</p></div>
+<div class="bloco"><h3>¿Dónde descargarlo?</h3><p class="mut">No hay instalador. El repositorio, la carpeta del proyecto en internet, es <a href="https://github.com/inematds/2027-sobreviver" target="_blank" rel="noopener">github.com/inematds/2027-sobreviver</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos están en el <a href="https://github.com/inematds/2027-sobreviver/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, mira la guía paso a paso llamada <a href="https://github.com/inematds/2027-sobreviver/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Verificado en el kit y en las fuentes</h2>
+<div class="numeros">
+<div class="numero"><b>7 de 7</b><span>pruebas automáticas aprobadas el 26 de diciembre de 2026.</span></div>
+<div class="numero"><b>R$ 100</b><span>es la diferencia que el verificador encuentra en el presupuesto de ejemplo.</span></div>
+<div class="numero"><b>19%</b><span>de rezago del empleo de 22 a 25 años en las ocupaciones más expuestas, frente a las menos expuestas (Stanford, 12 de agosto de 2026).</span></div>
+<div class="numero"><b>2.036</b><span>empleadores consultados por SHL sobre el regreso tras un reemplazo por IA (junio y julio de 2026).</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fuentes: entrevista de Jack Clark con Sky News (15 de diciembre de 2026), Stanford Digital Economy Lab y SHL. Pruebas: carpeta tests del kit.</p>
+</div></section>
+
+
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Con qué tarea empiezo?</summary><p>Hazte la pregunta del video: si un robot ocupara tu lugar durante 30 días, ¿qué error le costaría dinero a un cliente o a la empresa y haría que te llamaran de vuelta? Empieza por la tarea donde está ese error.</p></details>
+<details><summary>¿Necesito saber programar?</summary><p>No. La IA descarga y ejecuta el kit por ti, con tu permiso. La ficha es texto común.</p></details>
+<details><summary>¿Sirve para textos sin cálculos?</summary><p>Sí. Las partes obligatorias, las prohibidas y la extensión sirven para cualquier texto.</p></details>
+<details><summary>¿En qué se diferencia de Prompt, Pasta, Terminal?</summary><p>Ese enseña a pedir y organizar el trabajo. Este enseña a decidir si el resultado puede salir. Mira <a href="https://inematds.github.io/2027-10x/guia/" target="_blank" rel="noopener">Prompt, Pasta, Terminal</a>.</p></details>
+<details><summary>¿Puedo poner datos de clientes?</summary><p>El kit no envía nada. Pero la IA que usas sí recibe lo que pegas en ella: quita la información sensible.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué entrega de la IA enviaste hoy sin revisar?</h2>
+<p>El kit Gestor de IA es gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#jeitos">Ver las 3 decisiones</a></div>
+<p class="tresv"><a href="https://github.com/inematds/2027-sobreviver/blob/main/PLAYBOOK.md">Crear desde cero (playbook)</a> · <a href="https://github.com/inematds/2027-sobreviver">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Gestor de IA · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/2027-sobreviver" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir", "proximo": "Siguiente: ", "voltar": "Volver: ", "pegar": "Conseguir el kit", "ainda": "Todavía no. "};
+(function(){
+  var K='2027-sobreviver-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>
