@@ -12,6 +12,8 @@ Using AI every day doesn't guarantee your job in 2027. AI already delivers the k
 
 **https://inematds.github.io/2027-sobreviver/guia/en/**
 
+- 🎬 Video: [Would You Hand Your Company's Cash to AI? What You Can Leave to It, and Where It Stops](https://www.youtube.com/watch?v=zKXOk-sVQl8) (3 min 58 s, in Portuguese)
+
 ## Ask your AI
 
 > Read the repository https://github.com/inematds/2027-sobreviver (the README and the kit folder) and explain to me in plain language what the two worksheets are for. Then interview me, one question at a time, and fill in the validation worksheet with one of my tasks. Don't make up any rule I didn't state.

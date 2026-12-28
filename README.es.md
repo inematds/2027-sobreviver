@@ -12,6 +12,8 @@ Usar IA todos los días no te asegura el puesto en 2027. El conocimiento ya lo e
 
 **https://inematds.github.io/2027-sobreviver/guia/es/**
 
+- 🎬 Video: [¿Le darías la caja a la IA? Qué puedes dejar en sus manos y dónde se detiene](https://www.youtube.com/watch?v=zKXOk-sVQl8) (3 min 58 s, en portugués)
+
 ## Pídeselo a tu IA
 
 > Lee el repositorio https://github.com/inematds/2027-sobreviver (README.es.md y la carpeta kit/es) y explícame en lenguaje sencillo para qué sirven las dos fichas. Después entrevístame, una pregunta a la vez, y completa la ficha de validación con una tarea mía. No inventes ninguna regla que yo no haya dicho.
