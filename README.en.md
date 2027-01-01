@@ -12,6 +12,7 @@ Using AI every day doesn't guarantee your job in 2027. AI already delivers the k
 
 **https://inematds.github.io/2027-sobreviver/guia/en/**
 
+- 🎬 Video: [The AI Read the Contract and Got It Wrong: How to Find the Error Before Your Client Does](https://www.youtube.com/watch?v=Aa4Z4GyIFts) (4 min 8 s, in Portuguese)
 - 🎬 Video: [Would You Hand Your Company's Cash to AI? What You Can Leave to It, and Where It Stops](https://www.youtube.com/watch?v=zKXOk-sVQl8) (3 min 58 s, in Portuguese)
 
 ## Ask your AI

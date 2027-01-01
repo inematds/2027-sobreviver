@@ -12,6 +12,7 @@ Usar IA todos los días no te asegura el puesto en 2027. El conocimiento ya lo e
 
 **https://inematds.github.io/2027-sobreviver/guia/es/**
 
+- 🎬 Video: [La IA leyó el contrato y se equivocó: cómo detectar el error antes que tu cliente](https://www.youtube.com/watch?v=Aa4Z4GyIFts) (4 min 8 s, en portugués)
 - 🎬 Video: [¿Le darías la caja a la IA? Qué puedes dejar en sus manos y dónde se detiene](https://www.youtube.com/watch?v=zKXOk-sVQl8) (3 min 58 s, en portugués)
 
 ## Pídeselo a tu IA
