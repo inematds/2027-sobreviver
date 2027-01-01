@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "Aa4Z4GyIFts",
+   "titulo": "A IA leu o contrato e errou: como achar o erro antes do seu cliente (Sobreviver a 2027)",
+   "data": "2027-01-01",
+   "canal": "",
+   "tipo": "explicativo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "fonte": "manual"
+  },
+  {
    "id": "zKXOk-sVQl8",
    "titulo": "Você daria o caixa para a IA? O que dá para deixar na mão dela, e onde ela para (Sobreviver a 2027)",
    "data": "2026-12-28",
